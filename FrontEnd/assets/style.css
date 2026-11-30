@@ -602,8 +602,8 @@ label[for="work-category"] {
   font-weight: 400;
 }
 
-#work-preview {
+#work-image-preview {
   height: 100%;
-  max-width: 100%;
+  width: 100%;
   object-fit: contain;
 }
