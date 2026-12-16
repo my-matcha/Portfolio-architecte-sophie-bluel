@@ -11,10 +11,6 @@ const preview = form.querySelector("#work-image-preview");
 const placeholder = form.querySelector(".photo-upload-placeholder");
 const categorySelect = form.querySelector("#work-category");
 
-console.log(placeholder);
-
-//  Affiche une vue (gallery ou form) dans la modale et masque l'autre
-// Le bouton retour n'apparaît que dans la vue form
 export function showView(name) {
   switch (name) {
     case "gallery":
@@ -31,7 +27,7 @@ export function showView(name) {
 }
 
 export function displayModalWorks(works, onDeleteWork) {
-  gallery.innerHTML = ""; // On vide la galerie avant de la remplir
+  gallery.innerHTML = "";
 
   for (const work of works) {
     const figure = document.createElement("figure");
@@ -57,7 +53,7 @@ export function displayModalWorks(works, onDeleteWork) {
 }
 
 export function openModal() {
-  showView("gallery"); //on ouvre toujours sur la liste des projets
+  showView("gallery");
   modal.hidden = false;
 }
 
@@ -65,14 +61,12 @@ export function closeModal() {
   modal.hidden = true;
 }
 
-// Les boutons de la modale
 closeButton.addEventListener("click", closeModal);
 backButton.addEventListener("click", () => showView("gallery"));
 addButton.addEventListener("click", () => showView("form"));
 
-// Remplit le select avec les catégories reçues de l'API
 export function displayCategoryOptions(categories) {
-  categorySelect.innerHTML = ""; // On vide le select avant de le remplir
+  categorySelect.innerHTML = "";
 
   const emptyOption = document.createElement("option");
   emptyOption.value = "";
@@ -86,17 +80,15 @@ export function displayCategoryOptions(categories) {
     categorySelect.appendChild(option);
   }
 }
-// Affiche l'aperçu de l'image sélectionnée dans le formulaire
 imageInput.addEventListener("change", () => {
   const file = imageInput.files[0];
-  if (!file) return; // Si aucun fichier n'est sélectionné, on ne fait rien
+  if (!file) return;
 
   preview.src = URL.createObjectURL(file);
   preview.hidden = false;
   placeholder.hidden = true;
 });
 
-// Vide le formulaire et réinitialise l'aperçu de l'image
 export function resetForm() {
   form.reset();
   preview.src = "";

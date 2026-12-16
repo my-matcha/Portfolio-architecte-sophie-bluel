@@ -17,14 +17,10 @@ import { loadWorks, deleteWork, addWork } from "./api/work.js";
 let categoryState;
 let workState;
 
-// Appelée au clic sur le lien "login" ou "logout" :
-// si on est connecté, on supprime le token et on repasse en affichage visiteur
-// (sans recharger la page)/ Sinon, le lien va vers login.html
 function handleLoginLinkClick(event) {
-  // early return quand nous ne sommes pas authentifié
   if (!isAuthenticated()) return;
 
-  event.preventDefault(); //on reste sur la page
+  event.preventDefault();
   logout();
   displayEditMode(false, handleLoginLinkClick);
 }
@@ -55,7 +51,7 @@ async function init() {
 
   document
     .querySelector("#add-work-form")
-    .addEventListener("submit", handleAddWork); // On écoute la soumission du formulaire d'ajout de projet
+    .addEventListener("submit", handleAddWork);
 }
 
 function getErrorMessage(error, action) {
@@ -63,7 +59,7 @@ function getErrorMessage(error, action) {
     return "Votre session a expiré. Veuillez vous reconnecter.";
   }
   if (error.status) {
-    return `Le serveur a refusé la ${action}. Veuillez réessayer plus tard.`;
+    return `Le serveur a refusé ${action}. Veuillez réessayer plus tard.`;
   }
   return "Impossible de joindre le serveur.";
 }
@@ -91,14 +87,13 @@ function showError(message) {
 }
 
 async function handleAddWork(event) {
-  event.preventDefault(); // Empêche le rechargement de la page
+  event.preventDefault();
 
   const errorMessage = document.querySelector("#add-work-error");
   const image = document.querySelector("#work-image").files[0];
-  const title = document.querySelector("#work-title").value.trim(); // On enlève les espaces avant et après le titre
+  const title = document.querySelector("#work-title").value.trim();
   const categoryId = document.querySelector("#work-category").value;
 
-  // 1. Validation des champs du formulaire
   if (!image || !title || !categoryId) {
     showError("Veuillez remplir tous les champs.");
     return;
@@ -108,9 +103,8 @@ async function handleAddWork(event) {
     showError("L'image ne doit pas dépasser 4 Mo.");
     return;
   }
-  errorMessage.hidden = true; // On cache le message d'erreur si tout est bon
+  errorMessage.hidden = true;
 
-  // 2. Création d'un FormData pour envoyer les données à l'API
   const formData = new FormData();
   formData.append("image", image);
   formData.append("title", title);
@@ -119,13 +113,12 @@ async function handleAddWork(event) {
   try {
     await addWork(formData);
 
-    // 3. Si l'ajout est réussi, on recharge la liste des travaux et on met à jour l'affichage
     workState = createWorkState(await loadWorks());
     displayWorks(workState.all());
     displayModalWorks(workState.all(), handleDeleteWork);
 
     resetForm();
-    showView("gallery"); // On revient à la vue galerie après l'ajout
+    showView("gallery");
   } catch (error) {
     console.error(error);
     showError(getErrorMessage(error, "l'ajout"));

@@ -164,14 +164,25 @@ h2 {
   font-size: 30px;
   color: #1d6154;
 }
+
 nav ul {
   display: flex;
   align-items: center;
   list-style-type: none;
 }
+
 nav li {
   padding: 0 10px;
   font-size: 1.2em;
+}
+
+nav a {
+  color: inherit;
+  text-decoration: none;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 li:hover {
@@ -215,6 +226,10 @@ li:hover {
   margin-bottom: 51px;
 }
 
+.filter-buttons[hidden] + .gallery {
+  margin-top: 92px;
+}
+
 .filter-button {
   align-items: center;
   font-family: "Syne";
@@ -233,6 +248,7 @@ li:hover {
   grid-template-columns: 1fr 1fr 1fr;
   grid-column-gap: 20px;
   grid-row-gap: 20px;
+  margin-top: 51px;
 }
 
 .gallery img {

@@ -1,7 +1,3 @@
-// Affiche ou masque le mode édition.
-// isEditMode : true pour afficher le mode édition, false pour le masquer.
-// onLogout : fonction à appeler quand l'utilisatrice se déconnecte (clic sur "logout").
-
 let onLogoutCallback = function () {};
 
 function onLogout(event) {
@@ -12,10 +8,9 @@ function onLogout(event) {
 export function displayEditMode(isEditMode, callback) {
   if (callback) onLogoutCallback = callback;
 
-  // Le bandeau noir et le bouton "modifier" : visibles seulement en mode édition
   const editBannerElement = document.querySelector("#edit-banner"),
     editButtonElement = document.querySelector("#edit-button"),
-    filterButtonsElement = document.querySelector("#filter-buttons");
+    filterButtonsElement = document.querySelector(".filter-buttons");
 
   editBannerElement.hidden = !isEditMode;
   editButtonElement.hidden = !isEditMode;
@@ -27,10 +22,10 @@ export function displayEditMode(isEditMode, callback) {
   if (isEditMode) {
     loginLink.textContent = "logout";
 
-    loginLink.removeEventListener("click", onLogout); // On évite que plusieurs évènements se lancent
+    loginLink.removeEventListener("click", onLogout);
     loginLink.addEventListener("click", onLogout);
   } else {
     loginLink.textContent = "login";
-    loginLink.onclick = null; // le lien redirige normalement vers login.html
+    loginLink.removeEventListener("click", onLogout);
   }
 }
