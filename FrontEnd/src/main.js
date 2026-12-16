@@ -37,7 +37,7 @@ async function init() {
     ...apiCategories,
   ]);
 
-  // Recharge les travaux depuis l'API pour récupérer la liste à jour après l'ajout
+  // Charge les travaux depuis l'API au démarrage du site
   workState = createWorkState(await loadWorks());
 
   displayWorks(workState.all());
@@ -113,6 +113,7 @@ async function handleAddWork(event) {
   try {
     await addWork(formData);
 
+    // Recharge les travaux depuis l'API pour récupérer la liste actualisée après l'ajout
     workState = createWorkState(await loadWorks());
     displayWorks(workState.all());
     displayModalWorks(workState.all(), handleDeleteWork);

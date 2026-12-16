@@ -60,7 +60,7 @@ export function openModal() {
 export function closeModal() {
   modal.hidden = true;
 
-  // Cache les messages d'erruer à la fermeture de la modale.
+  // Cache les messages d'erreur à la fermeture de la modale.
   document.querySelector("#modal-error").hidden = true;
   document.querySelector("#add-work-error").hidden = true;
 }

@@ -375,7 +375,7 @@ footer nav ul {
   align-items: center;
   width: 100vw;
   margin-left: calc(50% - 50vw);
-  box-sizing: border-bpx;
+  box-sizing: border-box;
   background: #000;
   color: white;
   padding: 20px;
