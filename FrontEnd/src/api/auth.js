@@ -15,7 +15,10 @@ export async function login(email, password) {
   });
 
   if (!response.ok) {
-    throw new Error("Erreur lors de la connexion");
+    const error = new Error("Erreur lors de la connexion");
+    error.status = response.status;
+    throw error;
+    // On lance une erreur si la réponse n'est pas OK
   }
 
   const data = await response.json();

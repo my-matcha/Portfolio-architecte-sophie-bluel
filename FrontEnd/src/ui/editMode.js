@@ -22,6 +22,7 @@ export function displayEditMode(isEditMode, callback) {
   if (isEditMode) {
     loginLink.textContent = "logout";
 
+    // Retire l'ancien écouteur pour éviter d'ajouter plusieurs fois le même évènement
     loginLink.removeEventListener("click", onLogout);
     loginLink.addEventListener("click", onLogout);
   } else {

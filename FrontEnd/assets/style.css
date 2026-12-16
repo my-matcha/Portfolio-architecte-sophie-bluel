@@ -522,10 +522,6 @@ footer nav ul {
   line-height: 1;
 }
 
-[hidden] {
-  display: none !important;
-}
-
 /* Boutons verts et messages d'erreur */
 .modal-add,
 #add-work-form button {

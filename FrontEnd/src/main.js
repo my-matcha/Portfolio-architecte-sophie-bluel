@@ -37,6 +37,7 @@ async function init() {
     ...apiCategories,
   ]);
 
+  // Recharge les travaux depuis l'API pour récupérer la liste à jour après l'ajout
   workState = createWorkState(await loadWorks());
 
   displayWorks(workState.all());
@@ -72,7 +73,6 @@ async function handleDeleteWork(workId) {
     workState.remove(workId);
     displayWorks(workState.all());
     displayModalWorks(workState.all(), handleDeleteWork);
-    displayWorks(workState.all());
   } catch (error) {
     console.error(error);
     deleteError.textContent = getErrorMessage(error, "la suppression");

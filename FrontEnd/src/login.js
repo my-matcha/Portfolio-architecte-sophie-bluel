@@ -15,8 +15,12 @@ form.addEventListener("submit", async (event) => {
 
     window.location.href = "index.html";
   } catch (error) {
-    errorMessage.textContent =
-      "Une erreur est survenue. Veuillez réessayer plus tard.";
-    console.error("Erreur lors de la connexion :", error);
+    if (error.status === 401 || error.status === 404) {
+      errorMessage.textContent =
+        "Erreur dans l'identifiant ou le mot de passe.";
+    } else {
+      errorMessage.textContent =
+        "Une erreur est survenue. Veuillez réessayer plus tard.";
+    }
   }
 });
