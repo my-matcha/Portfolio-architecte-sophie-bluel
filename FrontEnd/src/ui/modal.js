@@ -26,30 +26,44 @@ export function showView(name) {
   }
 }
 
+// Crée une vignette (image + poubelle) pour un projet
+function createModalFigure(work, onDeleteWork) {
+  const figure = document.createElement("figure");
+  figure.classList.add("modal-work");
+  figure.dataset.id = work.id;
+
+  const image = document.createElement("img");
+  image.src = work.imageUrl;
+  image.alt = work.title;
+
+  const deleteButton = document.createElement("button");
+  deleteButton.classList.add("modal-delete");
+  deleteButton.setAttribute("aria-label", "Supprimer le projet");
+  deleteButton.innerHTML = '<i class="fa-solid fa-trash-can"></i>';
+  deleteButton.addEventListener("click", () => {
+    onDeleteWork(work.id);
+  });
+
+  figure.appendChild(image);
+  figure.appendChild(deleteButton);
+
+  return figure;
+}
+
+// Vide la galerie de la modale et affiche tous les projets
 export function displayModalWorks(works, onDeleteWork) {
   gallery.innerHTML = "";
 
   for (const work of works) {
-    const figure = document.createElement("figure");
-    figure.classList.add("modal-work");
-
-    const image = document.createElement("img");
-    image.src = work.imageUrl;
-    image.alt = work.title;
-
-    const deleteButton = document.createElement("button");
-    deleteButton.classList.add("modal-delete");
-    deleteButton.setAttribute("aria-label", "Supprimer le projet");
-    deleteButton.innerHTML = '<i class="fa-solid fa-trash-can"></i>';
-    deleteButton.addEventListener("click", () => {
-      onDeleteWork(work.id);
-    });
-
-    figure.appendChild(image);
-    figure.appendChild(deleteButton);
-
+    const figure = createModalFigure(work, onDeleteWork);
     gallery.appendChild(figure);
   }
+}
+
+// Retire une seule vignette grâce à son ID de projet
+export function removeWorkFromModal(workId) {
+  const figure = gallery.querySelector(`figure[data-id="${workId}"]`);
+  if (figure) figure.remove();
 }
 
 export function openModal() {
