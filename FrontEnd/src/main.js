@@ -11,6 +11,7 @@ import {
   displayCategoryOptions,
   showView,
   resetForm,
+  removeWorkFromModal,
 } from "./ui/modal.js";
 import { loadWorks, deleteWork, addWork } from "./api/work.js";
 
@@ -65,6 +66,7 @@ function getErrorMessage(error, action) {
   return "Impossible de joindre le serveur.";
 }
 
+// Supprime un projet côté API puis retire uniquement sa vignette dans les deux galeries
 async function handleDeleteWork(workId) {
   const deleteError = document.querySelector("#modal-error");
 
@@ -72,7 +74,7 @@ async function handleDeleteWork(workId) {
     await deleteWork(workId);
     workState.remove(workId);
     displayWorks(workState.all());
-    displayModalWorks(workState.all(), handleDeleteWork);
+    removeWorkFromModal(workId);
   } catch (error) {
     console.error(error);
     deleteError.textContent = getErrorMessage(error, "la suppression");
