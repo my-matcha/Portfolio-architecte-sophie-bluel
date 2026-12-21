@@ -1,5 +1,9 @@
 import { loadCategories } from "./api/category.js";
-import { displayWorks } from "./ui/gallery.js";
+import {
+  displayWorks,
+  removeWorkFromGallery,
+  addWorkToGallery,
+} from "./ui/gallery.js";
 import { createWorkState } from "./models/workState.js";
 import { displayFilters } from "./ui/filter.js";
 import { createCategoryState } from "./models/categoryState.js";
@@ -12,6 +16,7 @@ import {
   showView,
   resetForm,
   removeWorkFromModal,
+  addWorkToModal,
 } from "./ui/modal.js";
 import { loadWorks, deleteWork, addWork } from "./api/work.js";
 
@@ -49,7 +54,7 @@ async function init() {
 
   const editButton = document.querySelector("#edit-button");
   editButton.addEventListener("click", openModal);
-  displayModalWorks(workState.all(), handleDeleteWork);
+  addWorkToGallery(workState.all(), handleDeleteWork);
 
   document
     .querySelector("#add-work-form")
@@ -73,8 +78,7 @@ async function handleDeleteWork(workId) {
   try {
     await deleteWork(workId);
     workState.remove(workId);
-    displayWorks(workState.all());
-    removeWorkFromModal(workId);
+    removeWorkFromGallery(workId);
   } catch (error) {
     console.error(error);
     deleteError.textContent = getErrorMessage(error, "la suppression");
@@ -113,12 +117,20 @@ async function handleAddWork(event) {
   formData.append("category", categoryId);
 
   try {
-    await addWork(formData);
+    const newWork = await addWork(formData);
 
-    // Recharge les travaux depuis l'API pour récupérer la liste actualisée après l'ajout
-    workState = createWorkState(await loadWorks());
+    const category = categoryState
+      .all()
+      .find((cat) => cat.id === Number(categoryId));
+
+    const work = {
+      ...newWork,
+      category: category,
+    };
+
+    workState.add(work);
     displayWorks(workState.all());
-    displayModalWorks(workState.all(), handleDeleteWork);
+    addWorkToGallery(work, handleDeleteWork);
 
     resetForm();
     showView("gallery");
