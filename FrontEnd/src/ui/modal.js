@@ -66,6 +66,11 @@ export function removeWorkFromModal(workId) {
   if (figure) figure.remove();
 }
 
+// Ajoute une seule vignette à la fin de la galerie de la modale
+export function addWorkToModal(work, onDeleteWork) {
+  gallery.appendChild(createModalFigure(work, onDeleteWork));
+}
+
 export function openModal() {
   showView("gallery");
   modal.hidden = false;

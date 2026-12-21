@@ -11,5 +11,8 @@ export function createWorkState(works) {
     remove: function (id) {
       works = works.filter((work) => work.id !== id);
     },
+    add: function (work) {
+      works.push(work);
+    },
   };
 }

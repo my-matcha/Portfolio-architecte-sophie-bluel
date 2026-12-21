@@ -30,3 +30,8 @@ export function removeWorkFromGallery(workId) {
   const figure = gallery.querySelector(`figure[data-id="${workId}"]`);
   if (figure) figure.remove();
 }
+
+// Ajoute une seule figure à la fin de la galerie
+export function addWorkToGallery(work) {
+  gallery.appendChild(createWorkFigure(work));
+}
