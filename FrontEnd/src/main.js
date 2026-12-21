@@ -54,7 +54,7 @@ async function init() {
 
   const editButton = document.querySelector("#edit-button");
   editButton.addEventListener("click", openModal);
-  addWorkToGallery(workState.all(), handleDeleteWork);
+  displayModalWorks(workState.all(), handleDeleteWork);
 
   document
     .querySelector("#add-work-form")
@@ -79,6 +79,8 @@ async function handleDeleteWork(workId) {
     await deleteWork(workId);
     workState.remove(workId);
     removeWorkFromGallery(workId);
+    removeWorkFromModal(workId);
+    deleteError.hidden = true;
   } catch (error) {
     console.error(error);
     deleteError.textContent = getErrorMessage(error, "la suppression");
@@ -129,8 +131,8 @@ async function handleAddWork(event) {
     };
 
     workState.add(work);
-    displayWorks(workState.all());
-    addWorkToGallery(work, handleDeleteWork);
+    addWorkToGallery(work);
+    addWorkToModal(work, handleDeleteWork);
 
     resetForm();
     showView("gallery");
